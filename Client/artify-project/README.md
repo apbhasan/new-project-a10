@@ -1,16 +1,31 @@
-# React + Vite
+# Artify – Artwork Sharing Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Artify is a place for artists to share their work, explore other artists' galleries and collect favorites.
 
-Currently, two official plugins are available:
+## Features
+- Email/password and Google sign-in (Firebase Authentication)
+- Explore page with search (title or artist) and category filters
+- Artwork details with likes, favorites and "More by this artist"
+- Add, update and delete your own artworks (My Gallery), with Public/Private visibility
+- Favorites collection
+- Home page with featured artworks, top artists (ranked by likes) and community stats
+- Light/dark theme saved in the browser, responsive layout with a mobile menu
+- **Showcase mode:** if the API or database is offline, the site uses its built-in gallery
+  (`src/data/artworks.json`). Visitors can still like, favorite and add artworks, and those
+  changes are saved in their browser.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech
+React 19, React Router 7, Vite, Tailwind CSS + daisyUI, Axios, Firebase Auth, SweetAlert2, React Toastify.
+Backend: Node.js / Express / MongoDB (see the repository root).
 
-## React Compiler
+## Run locally
+```bash
+npm install
+cp .env.example .env      # set VITE_API_URL to your API
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Deploy
+- `vercel.json` and `public/_redirects` make page refreshes work on Vercel and Netlify.
+- Add the deployed domain in Firebase Console > Authentication > Settings > Authorized domains,
+  or Google/email sign-in will fail there.
